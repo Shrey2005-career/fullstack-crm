@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+  background: #f6f8f7;
+  color: #20312c;
+  font-family: "Inter", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.customer-directory {
+  max-width: 54rem;
+  margin: clamp(2rem, 8vw, 6rem) auto;
+  padding: 0 1rem;
+}
+
+.customer-directory h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.customer-table-container {
+  overflow-x: auto;
+  border: 1px solid #ced9d3;
+  border-radius: 0.6rem;
+  background: white;
+}
+
+.customer-directory table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.customer-directory caption {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+}
+
+.customer-directory thead {
+  background: #eaf1ed;
+}
+
+.customer-directory th,
+.customer-directory td {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #dce4df;
+}

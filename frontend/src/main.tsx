@@ -1,3 +1,4 @@
 import { createRoot } from "react-dom/client";
+import { CustomerListPage } from "./features/customers/CustomerListPage";
 
-createRoot(document.getElementById("root")!).render(<main><h1>CRM</h1></main>);
+createRoot(document.getElementById("root")!).render(<CustomerListPage />);
