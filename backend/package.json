@@ -8,10 +8,14 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "db:check": "node --env-file-if-exists=../.env src/db/check.ts",
-    "db:migrate": "node --env-file-if-exists=../.env src/db/migrate.ts"
+    "db:migrate": "node --env-file-if-exists=../.env src/db/migrate.ts",
+    "test": "node --test tests/integration/*.test.mjs"
   },
   "dependencies": {
+    "argon2": "^0.45.2",
+    "cookie": "^1.1.1",
     "express": "^5.1.0",
+    "express-rate-limit": "^8.7.4",
     "pg": "^8.16.0"
   },
   "devDependencies": {
