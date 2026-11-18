@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Build output and caches
+dist/
+build/
+.next/
+.cache/
+*.tsbuildinfo
+
+# Test output and logs
+coverage/
+.nyc_output/
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
