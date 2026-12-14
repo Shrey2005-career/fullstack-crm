@@ -1,5 +1,7 @@
 # CRM frontend plan
 
+> Historical planning document. See [the current architecture](architecture.md) for implemented behavior.
+
 Build a single React and TypeScript application with Vite. Use React Router for navigation and protected routes, plain CSS for layout and form styling, and the browser's fetch API to communicate with the Node.js backend. Organize the application by feature so that each page, its domain components, and its requests can evolve together.
 
 ## Pages and components

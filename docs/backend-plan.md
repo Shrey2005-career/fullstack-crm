@@ -1,5 +1,7 @@
 # CRM backend plan
 
+> Historical planning document. See [the current architecture](architecture.md) for implemented behavior.
+
 Use one Node.js process running Express and one PostgreSQL database. Serve the browser and API under the same origin. Group the API by feature and use a shared PostgreSQL connection pool, parameterized SQL, and versioned SQL migrations. The dashboard can read the same tables that customer and lead requests update.
 
 ## Scope and ownership

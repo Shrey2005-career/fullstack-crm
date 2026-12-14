@@ -5,10 +5,15 @@ button:enabled { cursor: pointer; }
 a { color: #245944; }
 :focus-visible { outline: 3px solid #257a72; outline-offset: 3px; }
 .app-header { background: white; border-bottom: 1px solid #cddad4; }
+.app-header + main { padding: .75rem clamp(1rem, 4vw, 3rem) 2rem; }
 .app-bar { max-width: 74rem; margin: auto; padding: .8rem clamp(1rem, 4vw, 3rem); display: flex; gap: clamp(.8rem, 3vw, 2rem); align-items: center; flex-wrap: wrap; }
 .app-brand { font-size: 1.35rem; font-weight: 800; letter-spacing: -.06em; text-decoration: none; }
 .app-bar nav { margin-right: auto; display: flex; flex-wrap: wrap; gap: clamp(.7rem, 2vw, 1.5rem); }
 .app-bar nav a[aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
 .app-account { color: #475d52; overflow-wrap: anywhere; }
 .app-fallback { max-width: 60rem; margin: 3rem auto; padding: 0 1rem; }
-@media (max-width: 38rem) { .app-account { display: none; } }
+@media (max-width: 38rem) {
+  .app-account { display: none; }
+  .app-bar { justify-content: space-between; reading-flow: flex-visual; }
+  .app-bar nav { order: 1; width: 100%; justify-content: space-between; }
+}

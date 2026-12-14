@@ -1,5 +1,7 @@
 # CRM implementation contract
 
+> Historical planning document. See [the current architecture](architecture.md) for implemented behavior. The original deletion scope below changed. Customers can be deleted in the UI. Lead deletion remains API-only.
+
 ## Stack and four features
 
 One React and TypeScript app uses Vite, React Router, plain CSS and browser fetch. One Node.js process runs Express and serves the app and API under the same origin. PostgreSQL uses a shared connection pool, parameterized SQL and versioned SQL migrations.

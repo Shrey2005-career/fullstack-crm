@@ -1,6 +1,7 @@
 .auth-panel {
   box-sizing: border-box;
   max-width: 27rem;
+  width: calc(100% - 2rem);
   margin: clamp(2rem, 10vh, 6rem) auto;
   padding: clamp(1.25rem, 5vw, 2rem);
   color: #20312c;
