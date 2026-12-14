@@ -1,0 +1,17 @@
+.lead-page { width: min(100%, 74rem); }
+.lead-page select {
+  font: inherit; background: white; color: #20312c; padding: .5rem;
+  border: 1px solid #869c91; border-radius: .4rem; min-height: 2.65rem;
+  max-width: 100%; display: block; margin-block: .3rem;
+}
+.lead-page .customer-field select, .lead-card select { width: 100%; }
+.lead-page input[type="search"] { margin-bottom: .75rem; }
+.lead-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .8rem; }
+.lead-column { padding: .65rem; background: #e9f0ec; border-radius: .6rem; }
+.lead-column:only-child { max-width: 32rem; }
+.lead-column h2 { margin: .25rem 0 .75rem; font-size: 1.1rem; }
+.lead-card { padding: .8rem; background: white; border: 1px solid #ccd9d1; border-radius: .5rem; }
+.lead-card + .lead-card { margin-top: .75rem; }
+.lead-card h3 { margin: 0; font-size: 1rem; }
+.lead-card p { margin: .25rem 0 .8rem; }
+.lead-card label { font-size: .9rem; }

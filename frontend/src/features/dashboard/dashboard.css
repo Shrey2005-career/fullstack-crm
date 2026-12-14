@@ -1,0 +1,32 @@
+.dashboard-page { width: min(100%, 64rem); margin-inline: auto; }
+.dashboard-page h1 {
+  margin-block: 1rem; font-size: clamp(1.85rem, 4vw, 2.65rem);
+  line-height: 1.13; letter-spacing: -.035em;
+}
+.dashboard-totals {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem; margin: 1.25rem 0;
+}
+.dashboard-totals > div, .dashboard-stages {
+  padding: clamp(1rem, 3vw, 1.5rem); background: white;
+  border: 1px solid #ccd9d1; border-radius: .6rem;
+}
+.dashboard-totals dt { color: #486255; font-weight: 600; }
+.dashboard-totals dd {
+  margin: .25rem 0 0; font-size: 2.1rem; line-height: 1.2;
+  font-weight: 650; font-variant-numeric: tabular-nums;
+}
+.dashboard-stages h2 { margin: 0 0 .75rem; font-size: 1.3rem; }
+.dashboard-stages ul { list-style: none; padding: 0; margin: 0; }
+.dashboard-stages li { border-top: 1px solid #dae4de; }
+.dashboard-stages li a {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .7rem .25rem; text-decoration: none; font-variant-numeric: tabular-nums;
+}
+.dashboard-stages li a span { text-decoration: underline; text-underline-offset: .17em; }
+.dashboard-stages li a:hover { background: #eef4f0; }
+.dashboard-page [role="alert"] { color: #8d3024; }
+.dashboard-page button {
+  border: 1px solid #869c91; border-radius: .4rem; padding: .55rem .95rem;
+  background: white; color: #234a3f; font-weight: 600;
+}

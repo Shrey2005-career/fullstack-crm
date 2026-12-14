@@ -41,7 +41,7 @@ async function listen(mode = "development", trustedProxies = "") {
 }
 
 function request(path, { base = app, body, cookie, source = origin, headers = {} } = {}) {
-  const method = path === "/auth/me" || path === "/demo/customers" ? "GET" : "POST";
+  const method = path === "/auth/me" || path === "/customers" ? "GET" : "POST";
   return fetch(base + path, {
     method,
     headers: { ...(source && { Origin: source }), ...(cookie && { Cookie: cookie }),
@@ -149,7 +149,7 @@ test("missing, malformed, unknown and expired sessions cannot access protected e
   await pool.query(`UPDATE public.sessions SET created_at = now() - interval '8 days',
     expires_at = now() - interval '1 day' WHERE user_id = (SELECT id FROM public.users WHERE email = $1)`, [email]);
   for (const candidate of [undefined, "crm_session=short", "crm_session=" + "a".repeat(43), cookie]) {
-    for (const path of ["/auth/me", "/auth/logout", "/demo/customers"]) {
+    for (const path of ["/auth/me", "/auth/logout", "/customers"]) {
       const denied = await request(path, { cookie: candidate });
       assert.equal(denied.status, 401);
       assert.equal((await denied.json()).error.code, "UNAUTHENTICATED");

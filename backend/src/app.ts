@@ -3,7 +3,9 @@ import { fileURLToPath } from "node:url";
 import { isIP } from "node:net";
 import type { Pool } from "pg";
 import { authRouter } from "./features/auth/routes.ts";
-import { demoCustomers } from "./demo/customers.ts";
+import { customerRouter } from "./features/customers/routes.ts";
+import { leadRouter } from "./features/leads/routes.ts";
+import { dashboardRouter } from "./features/dashboard/routes.ts";
 
 export async function createApp(pool: Pool, mode = process.env.NODE_ENV, origin = process.env.APP_ORIGIN, trustedProxies = process.env.TRUSTED_PROXY_IPS) {
   const production = mode === "production";
@@ -39,11 +41,15 @@ export async function createApp(pool: Pool, mode = process.env.NODE_ENV, origin 
   });
   api.use(express.json({ limit: "8kb" }));
   api.use(await authRouter(pool, production));
-  if (mode === "development") {
-    api.get("/demo/customers", (_req, res) => res.json({ items: demoCustomers, total: demoCustomers.length }));
-  }
+  api.use(customerRouter(pool));
+  api.use(leadRouter(pool));
+  api.use(dashboardRouter(pool));
   api.use((_req, res) => res.status(404).json({ error: { code: "NOT_FOUND", message: "Unknown API endpoint." } }));
   const errors: ErrorRequestHandler = (error, _req, res, _next) => {
+    if (error instanceof URIError && "status" in error && error.status === 400) {
+      res.status(400).json({ error: { code: "INVALID_FIELDS", message: "Invalid URL encoding." } });
+      return;
+    }
     if (error.type === "entity.parse.failed" || error.type === "entity.too.large" || error.status === 415) {
       res.status(400).json({ error: { code: "INVALID_BODY", message: "Send a valid JSON body of up to 8 KiB." } });
       return;
@@ -51,6 +57,11 @@ export async function createApp(pool: Pool, mode = process.env.NODE_ENV, origin 
     res.status(500).json({ error: { code: "INTERNAL_ERROR", message: "The request could not be completed." } });
   };
   api.use(errors);
-  app.use(express.static(fileURLToPath(new URL("../../frontend/dist/", import.meta.url))));
+  const assets = fileURLToPath(new URL("../../frontend/dist/", import.meta.url));
+  app.use(express.static(assets));
+  app.get("/{*path}", (req, res, next) => {
+    if (req.path.startsWith("/api/") || !req.accepts("html") || req.path.split("/").pop()?.includes(".")) return next();
+    res.set("Cache-Control", "no-cache").sendFile("index.html", { root: assets });
+  });
   return app;
 }
